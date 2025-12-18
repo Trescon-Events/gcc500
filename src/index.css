@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* GCC500 Premium Color System */
+    --background: 210 45% 11%; /* Deep Navy #0B1C2D */
+    --foreground: 0 0% 100%; /* White */
+
+    --card: 210 40% 14%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 210 40% 14%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Maharashtra Gold */
+    --primary: 42 50% 54%; /* #C9A24D */
+    --primary-foreground: 210 45% 11%;
+
+    --secondary: 210 35% 18%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 30% 20%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 42 50% 54%;
+    --accent-foreground: 210 45% 11%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 25%;
+    --input: 210 30% 25%;
+    --ring: 42 50% 54%;
+
+    --radius: 0.5rem;
+
+    /* Custom Colors */
+    --navy: 210 45% 11%;
+    --navy-light: 210 40% 16%;
+    --navy-lighter: 210 35% 22%;
+    --gold: 42 50% 54%;
+    --gold-light: 42 55% 65%;
+    --gold-dark: 42 45% 42%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(42 55% 58%) 0%, hsl(42 45% 45%) 100%);
+    --gradient-navy: linear-gradient(180deg, hsl(210 45% 11%) 0%, hsl(210 50% 8%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(0, 0%, 100%, 0.1) 0%, hsla(0, 0%, 100%, 0.05) 100%);
+
+    /* Shadows */
+    --shadow-gold: 0 4px 30px hsla(42, 50%, 54%, 0.3);
+    --shadow-elevated: 0 25px 50px -12px hsla(0, 0%, 0%, 0.5);
+
+    /* Typography */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Source Sans 3', sans-serif;
+  }
+
+  .dark {
+    --background: 210 45% 11%;
+    --foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-gold {
+    @apply bg-primary/10 backdrop-blur-xl border border-primary/20;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(42 55% 65%) 0%, hsl(42 50% 54%) 50%, hsl(42 45% 45%) 100%);
+  }
+
+  .btn-gold {
+    @apply bg-primary text-primary-foreground font-semibold px-8 py-3 rounded-md 
+           transition-all duration-300 hover:shadow-[0_4px_30px_hsla(42,50%,54%,0.4)]
+           hover:scale-105 active:scale-100;
+  }
+
+  .btn-outline-gold {
+    @apply border-2 border-primary text-primary font-semibold px-8 py-3 rounded-md 
+           transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .section-padding {
+    @apply px-6 py-20 md:px-12 lg:px-20 xl:px-32;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+}
